@@ -1,0 +1,15 @@
+# Netlify reads this automatically when you import the repo
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The live API. Can also be set in Netlify > Site configuration > Environment variables.
+  VITE_API_URL = "https://simple-blog-server-tg3y.onrender.com/api"
+
+# Send every page (e.g. /dashboard, /articles/my-post) to the React app
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
